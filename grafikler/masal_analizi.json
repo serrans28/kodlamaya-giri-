@@ -1,0 +1,130 @@
+[
+  {
+    "masal": "Gökten Düşen Üç Elma",
+    "tema": "Fantastik",
+    "kelimeSayisi": 216,
+    "cesitlilik": 75.5,
+    "anahtarKelimeler": [
+      "elma",
+      "bahçe",
+      "padişah",
+      "ağaç",
+      "hanımı",
+      "kadın"
+    ],
+    "benzerMasal": "Limon Kız",
+    "bulut": "grafikler/bulut_1.png"
+  },
+  {
+    "masal": "Kıymetli Tuz",
+    "tema": "Zekâ",
+    "kelimeSayisi": 306,
+    "cesitlilik": 72.6,
+    "anahtarKelimeler": [
+      "cellat",
+      "kız",
+      "tuz",
+      "yemek",
+      "padişah",
+      "tıngır"
+    ],
+    "benzerMasal": "Hamamcı ile Keloğlan",
+    "bulut": "grafikler/bulut_2.png"
+  },
+  {
+    "masal": "Limon Kız",
+    "tema": "Fantastik",
+    "kelimeSayisi": 1425,
+    "cesitlilik": 72.0,
+    "anahtarKelimeler": [
+      "limon",
+      "şehzade",
+      "güvercin",
+      "at",
+      "ağaç",
+      "bahçe"
+    ],
+    "benzerMasal": "Keloğlan ve Padişah",
+    "bulut": "grafikler/bulut_3.png"
+  },
+  {
+    "masal": "Akıllı Çoban",
+    "tema": "Zekâ",
+    "kelimeSayisi": 502,
+    "cesitlilik": 75.6,
+    "anahtarKelimeler": [
+      "hükümdar",
+      "çoban",
+      "soru",
+      "halk",
+      "şehriyar",
+      "cevap"
+    ],
+    "benzerMasal": "Limon Kız",
+    "bulut": "grafikler/bulut_4.png"
+  },
+  {
+    "masal": "Keloğlan ile Ese ve Köse",
+    "tema": "Macera",
+    "kelimeSayisi": 657,
+    "cesitlilik": 70.9,
+    "anahtarKelimeler": [
+      "ese",
+      "köse",
+      "çuval",
+      "keloğlan",
+      "un",
+      "inek"
+    ],
+    "benzerMasal": "Hamamcı ile Keloğlan",
+    "bulut": "grafikler/bulut_5.png"
+  },
+  {
+    "masal": "Keloğlan ve Padişah",
+    "tema": "Zekâ",
+    "kelimeSayisi": 755,
+    "cesitlilik": 69.2,
+    "anahtarKelimeler": [
+      "mühür",
+      "kedi",
+      "yılan",
+      "köpek",
+      "keloğlan",
+      "satıcı"
+    ],
+    "benzerMasal": "Limon Kız",
+    "bulut": "grafikler/bulut_6.png"
+  },
+  {
+    "masal": "Hamamcı ile Keloğlan",
+    "tema": "Macera",
+    "kelimeSayisi": 1255,
+    "cesitlilik": 74.9,
+    "anahtarKelimeler": [
+      "hamamcı",
+      "tavuk",
+      "hamam",
+      "zindan",
+      "keloğlan",
+      "katran"
+    ],
+    "benzerMasal": "Kıymetli Tuz",
+    "bulut": "grafikler/bulut_7.png"
+  },
+  {
+    "masal": "Keloğlan ve Vefasız Arkadaşı",
+    "tema": "Dostluk",
+    "kelimeSayisi": 1744,
+    "cesitlilik": 78.7,
+    "anahtarKelimeler": [
+      "rustem",
+      "eşkıya",
+      "keloğlan",
+      "özürlü",
+      "arkadaş",
+      "gurbet"
+    ],
+    "benzerMasal": "Keloğlan ve Padişah",
+    "bulut": "grafikler/bulut_8.png"
+  }
+]

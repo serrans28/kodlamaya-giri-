@@ -1,11 +1,84 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Masal Sandığı</title><style>
-body{margin:0;background:#f5efe3;color:#302b28;font-family:Georgia,serif;line-height:1.7}header,footer{background:#1f2a44;color:#fffaf1;text-align:center;padding:45px 20px}header{border-bottom:6px solid #b98a3d}h1{font-size:clamp(2.5rem,7vw,5rem);margin:8px}main{width:min(1100px,92%);margin:auto}.intro{text-align:center;padding:30px 0}.controls{background:#fffaf1;padding:20px;border:1px solid #dccdb9}input{width:100%;padding:14px;font:inherit}.filters{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}button{padding:9px 14px;border:1px solid #6f2633;background:white;color:#6f2633;font:inherit;cursor:pointer}button:hover,.active{background:#6f2633;color:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:35px 0}.card,.reader{background:#fffaf1;border:1px solid #dccdb9;padding:20px}.card{min-height:255px;display:flex;flex-direction:column}.card h3{color:#1f2a44;font-weight:normal}.card p{flex:1}.tag{color:#b98a3d}.reader{display:none;margin-bottom:40px;padding:35px;max-width:850px}.reader.show{display:block}.reader h2{color:#6f2633;font-weight:normal}#storyText{font-size:18px}.note{font-size:.85rem;border-top:1px solid #dccdb9;margin-top:25px;padding-top:15px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){.grid{grid-template-columns:1fr}}</style></head>
-<body><header><div>Türk Halk Anlatılarından</div><h1>Masal Sandığı</h1><p>Türk masallarını keşfet ve okumaya başla.</p></header><main>
+body{margin:0;background:#f5efe3;color:#302b28;font-family:Georgia,serif;line-height:1.7}header,footer{background:#1f2a44;color:#fffaf1;text-align:center;padding:45px 20px}header{border-bottom:6px solid #b98a3d}h1{font-size:clamp(2.5rem,7vw,5rem);margin:8px}main{width:min(1100px,92%);margin:auto}.intro{text-align:center;padding:30px 0}.controls{background:#fffaf1;padding:20px;border:1px solid #dccdb9}input{width:100%;padding:14px;font:inherit}.filters{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}button{padding:9px 14px;border:1px solid #6f2633;background:white;color:#6f2633;font:inherit;cursor:pointer}button:hover,.active{background:#6f2633;color:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:35px 0}.card,.reader{background:#fffaf1;border:1px solid #dccdb9;padding:20px}.card{min-height:255px;display:flex;flex-direction:column}.card h3{color:#1f2a44;font-weight:normal}.card p{flex:1}.tag{color:#b98a3d}.reader{display:none;margin-bottom:40px;padding:35px;max-width:850px}.reader.show{display:block}.reader h2{color:#6f2633;font-weight:normal}#storyText{font-size:18px}.note{font-size:.85rem;border-top:1px solid #dccdb9;margin-top:25px;padding-top:15px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){.grid{grid-template-columns:1fr}}
+/* --- Final: genel düzeltmeler --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.tag{color:#8a6426}
+nav{margin-top:18px;display:flex;justify-content:center;gap:8px 26px;flex-wrap:wrap}
+nav a{color:#fffaf1;text-underline-offset:5px;text-decoration-color:#b98a3d}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b98a3d;outline-offset:2px}
+/* --- Final: masalın altındaki analiz --- */
+.izler{border-top:1px solid #dccdb9;margin-top:30px;padding-top:22px}
+.izler h3,.kitaplik h2,.analiz h2,.analiz h3{color:#1f2a44;font-weight:normal}
+.izler h3{font-size:1.4rem;margin:0}
+.izler img{display:block;width:100%;max-width:560px;height:auto;margin:14px 0}
+.kelimeler{display:flex;gap:8px;flex-wrap:wrap}
+/* --- Final: kitap rafı (Open Library API) --- */
+.kitaplik,.analiz{border-top:1px solid #dccdb9;padding:35px 0}
+.kitaplik h2,.analiz h2{font-size:1.9rem;line-height:1.3;margin:0}
+.kitap-ara{display:flex;gap:8px;margin:18px 0 0;max-width:520px}
+.kitap-ara input{flex:1;min-width:0;padding:9px 14px;border:1px solid #dccdb9;background:#fffaf1}
+#kitapDurum{min-height:1.7em;margin:18px 0}
+#kitaplar{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px}
+.kitap{color:#302b28;text-decoration:none;display:block}
+.kitap:hover .kitap-ad{text-decoration:underline}
+.kapak{height:210px;display:flex;align-items:flex-end;border-bottom:4px solid #b98a3d;margin-bottom:10px}
+.kapak img{max-height:206px;max-width:100%;display:block}
+.kapaksiz{width:138px;height:200px;background:#1f2a44;color:#fffaf1;padding:16px 12px;font-size:.95rem;line-height:1.35;overflow-wrap:anywhere;overflow:hidden}
+.kitap-ad{color:#1f2a44;line-height:1.35;display:block}
+.kitap-yazar{font-size:.88rem;line-height:1.45;display:block;margin-top:4px}
+.kaynak{font-size:.85rem;margin:26px 0 0}
+.kaynak a{color:#6f2633}
+/* --- Final: analiz bölümü --- */
+.analiz>p{max-width:680px}
+.analiz figure{margin:26px 0 0;background:#fffaf1;border:1px solid #dccdb9;padding:20px}
+.analiz figure img{display:block;width:100%;height:auto}
+.bulgu{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:center;margin-top:36px}
+.bulgu figure{margin:0}
+.bulgu h3{font-size:1.45rem;line-height:1.35;margin:0 0 10px}
+.bulgu p{margin:0 0 14px}
+@media(max-width:850px){#kitaplar{grid-template-columns:repeat(3,1fr)}.bulgu{grid-template-columns:1fr;gap:16px}}
+@media(max-width:550px){#kitaplar{grid-template-columns:repeat(2,1fr)}.reader{padding:22px}.analiz figure{padding:10px}.kapaksiz{width:100%;max-width:138px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><header><div>Türk Halk Anlatılarından</div><h1>Masal Sandığı</h1><p>Türk masallarını keşfet ve okumaya başla.</p><nav><a href="#masallar">Masallar</a><a href="#kitaplik">Kitap rafı</a><a href="#analiz">Masalların kelimeleri</a></nav></header><main>
 <section class="intro"><h2>Masalların Dünyasına Yolculuk</h2><p>Seçilen sekiz masalı temalarına göre keşfedebilir ve okuma alanında inceleyebilirsin.</p></section>
-<section class="controls"><input id="search" placeholder="Bir masal ara..." oninput="filterCards()"><div class="filters"><button class="active" onclick="setFilter('Tümü',this)">Tümü</button><button onclick="setFilter('Zekâ',this)">Zekâ</button><button onclick="setFilter('Fantastik',this)">Fantastik</button><button onclick="setFilter('Macera',this)">Macera</button><button onclick="setFilter('Dostluk',this)">Dostluk</button></div></section>
+<section class="controls" id="masallar"><input id="search" placeholder="Bir masal ara..." oninput="filterCards()"><div class="filters"><button class="active" onclick="setFilter('Tümü',this)">Tümü</button><button onclick="setFilter('Zekâ',this)">Zekâ</button><button onclick="setFilter('Fantastik',this)">Fantastik</button><button onclick="setFilter('Macera',this)">Macera</button><button onclick="setFilter('Dostluk',this)">Dostluk</button></div></section>
 <section id="grid" class="grid"><article class="card" data-theme="Fantastik" data-title="gökten düşen üç elma" data-desc="çocuğu olmayan bir padişah ile eşinin umut dolu hikâyesi"><div class="tag">Fantastik</div><h3>Gökten Düşen Üç Elma</h3><p>Çocuğu olmayan bir padişah ile eşinin umut dolu hikâyesi</p><button onclick="openStory(0)">Masalı Oku</button></article><article class="card" data-theme="Zekâ" data-title="kıymetli tuz" data-desc="sevginin ve değerin bazen en sade şeylerle anlatılabileceğini gösteren masal"><div class="tag">Zekâ</div><h3>Kıymetli Tuz</h3><p>Sevginin ve değerin bazen en sade şeylerle anlatılabileceğini gösteren masal</p><button onclick="openStory(1)">Masalı Oku</button></article><article class="card" data-theme="Fantastik" data-title="limon kız" data-desc="bir şehzadenin sihirli limonların peşinde çıktığı fantastik yolculuk"><div class="tag">Fantastik</div><h3>Limon Kız</h3><p>Bir şehzadenin sihirli limonların peşinde çıktığı fantastik yolculuk</p><button onclick="openStory(2)">Masalı Oku</button></article><article class="card" data-theme="Zekâ" data-title="akıllı çoban" data-desc="genç bir çobanın zor sorulara farklı düşünerek cevap vermesi"><div class="tag">Zekâ</div><h3>Akıllı Çoban</h3><p>Genç bir çobanın zor sorulara farklı düşünerek cevap vermesi</p><button onclick="openStory(3)">Masalı Oku</button></article><article class="card" data-theme="Macera" data-title="keloğlan ile ese ve köse" data-desc="keloğlan'ın iki hilekâr adamı zekâsıyla ortaya çıkarması"><div class="tag">Macera</div><h3>Keloğlan ile Ese ve Köse</h3><p>Keloğlan'ın iki hilekâr adamı zekâsıyla ortaya çıkarması</p><button onclick="openStory(4)">Masalı Oku</button></article><article class="card" data-theme="Zekâ" data-title="keloğlan ve padişah" data-desc="keloğlan'ın küçümsenmesine rağmen aklıyla kendini göstermesi"><div class="tag">Zekâ</div><h3>Keloğlan ve Padişah</h3><p>Keloğlan'ın küçümsenmesine rağmen aklıyla kendini göstermesi</p><button onclick="openStory(5)">Masalı Oku</button></article><article class="card" data-theme="Macera" data-title="hamamcı ile keloğlan" data-desc="keloğlan'ın yoksulluk içinde zekâsını kullanarak yaşadığı macera"><div class="tag">Macera</div><h3>Hamamcı ile Keloğlan</h3><p>Keloğlan'ın yoksulluk içinde zekâsını kullanarak yaşadığı macera</p><button onclick="openStory(6)">Masalı Oku</button></article><article class="card" data-theme="Dostluk" data-title="keloğlan ve vefasız arkadaşı" data-desc="dostluğun güven ve dürüstlükle değer kazandığını anlatan keloğlan masalı"><div class="tag">Dostluk</div><h3>Keloğlan ve Vefasız Arkadaşı</h3><p>Dostluğun güven ve dürüstlükle değer kazandığını anlatan Keloğlan masalı</p><button onclick="openStory(7)">Masalı Oku</button></article></section>
-<section id="reader" class="reader"><div class="tag" id="storyTag"></div><h2 id="storyTitle"></h2><div><button onclick="changeSize(-2)">A−</button><button onclick="changeSize(2)">A+</button><button onclick="closeStory()">Kapat</button></div><article id="storyText"></article><div class="note">Bu sitedeki anlatımlar, proje için kaynak masalların olay örgüsünden yararlanılarak hazırlanmış özgün anlatımlardır. Kaynak olarak kullanılan masal sayfaları raporda ayrıca belirtilebilir.</div></section>
+<section id="reader" class="reader"><div class="tag" id="storyTag"></div><h2 id="storyTitle"></h2><p id="okumaSuresi"></p><div><button onclick="changeSize(-2)">A−</button><button onclick="changeSize(2)">A+</button><button onclick="closeStory()">Kapat</button></div><article id="storyText"></article><div class="izler"><h3>Bu masalın kelimeleri</h3><img id="masalBulutu" alt=""><p>Bir kelime seç, o kelimeyle ilgili masal kitaplarını gör.</p><div id="anahtarKelimeler" class="kelimeler"></div><p>Kelimeleri buna en çok benzeyen masal: <button id="benzerMasal"></button></p></div><div class="note">Bu sitedeki anlatımlar, proje için kaynak masalların olay örgüsünden yararlanılarak hazırlanmış özgün anlatımlardır. Kaynak: masal.org</div></section>
+
+  <!-- Final: Open Library API ile kitap önerileri -->
+  <section id="kitaplik" class="kitaplik">
+    <h2 id="kitapBaslik">Türk masallarından bir raf</h2>
+    <form class="kitap-ara" onsubmit="kendiKelimemiAra(event)">
+      <input id="kitapKelime" aria-label="Kitap aranacak kelime" placeholder="Bir kelime yaz: kedi, elma, at...">
+      <button>Kitap bul</button>
+    </form>
+    <p id="kitapDurum" role="status"></p>
+    <div id="kitaplar"></div>
+    <p class="kaynak">Kitap bilgileri ve kapaklar <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>’den alınır.</p>
+  </section>
+
+  <!-- Final: Google Colab'da yapılan metin analizi -->
+  <section id="analiz" class="analiz">
+    <h2>Sekiz masalın kelimeleri</h2>
+    <p>Sandıktaki masallar toplam 6860 kelime. Bu kelimeleri Python ile saydım ve masalları birbiriyle karşılaştırdım. Kelime ne kadar büyükse masallarda o kadar sık geçiyor.</p>
+    <figure><a href="grafikler/03_bulut_tum_masallar.png" target="_blank"><img src="grafikler/03_bulut_tum_masallar.png" loading="lazy" alt="Sekiz masalın kelime bulutu. En büyük kelimeler: keloğlan, kız, padişah, anne, ev."></a></figure>
+
+    <div class="bulgu">
+      <figure><a href="grafikler/02_en_cok_gecen.png" target="_blank"><img src="grafikler/02_en_cok_gecen.png" loading="lazy" alt="En çok geçen 15 kelimenin çubuk grafiği. İlk üç: keloğlan 154, kız 79, padişah 58."></a></figure>
+      <div><h3>Keloğlan dört masalda, ama hepsinin önünde</h3><p>Adı 154 kez geçiyor. Ardından gelen kız ve padişah ise beşer masalda karşımıza çıkıyor.</p><button onclick="kelimeyeKitap('keloğlan')">Keloğlan kitaplarını gör</button></div>
+    </div>
+    <div class="bulgu">
+      <figure><a href="grafikler/07_keloglan_karsilastirma.png" target="_blank"><img src="grafikler/07_keloglan_karsilastirma.png" loading="lazy" alt="Keloğlan masalları ile diğerlerinin karşılaştırması. Anne 9,7'ye karşı 1,6; para 4,5'e karşı 0; ağaç 0,5'e karşı 8,2."></a></figure>
+      <div><h3>Keloğlan evde, diğerleri bahçede</h3><p>Keloğlan masallarında anne, ev ve para öne çıkıyor. Para, diğer dört masalda hiç geçmiyor. Onlarda ağaç, su ve bahçe daha sık.</p></div>
+    </div>
+    <div class="bulgu">
+      <figure><a href="grafikler/06_benzerlik.png" target="_blank"><img src="grafikler/06_benzerlik.png" loading="lazy" alt="Masalların benzerlik haritası. En yüksek değer 0,12 ile Limon Kız ve Keloğlan ve Padişah arasında."></a></figure>
+      <div><h3>En çok benzeyen iki masal farklı temalardan</h3><p>Limon Kız ile Keloğlan ve Padişah aynı kelimeleri paylaşıyor: köpek, saray, şehzade. Koyu kareler daha benzer masalları gösteriyor.</p><div class="kelimeler"><button onclick="openStory(2)">Limon Kız’ı oku</button><button onclick="openStory(5)">Keloğlan ve Padişah’ı oku</button></div></div>
+    </div>
+  </section>
 </main><footer>Masal Sandığı — Türk Masalları Derlemesi</footer>
 <script>
 const stories=[
@@ -31,10 +104,265 @@ function openStory(i){
   let r=document.getElementById('reader');
   r.classList.add('show');
   r.scrollIntoView({behavior:'smooth'});
+  izleriGoster(i);
+  rafiDoldur('“'+s.title+'” masalından kitaplara',analiz[i].anahtarKelimeler);
 }
 function closeStory(){document.getElementById('reader').classList.remove('show')}
 function changeSize(n){size=Math.max(14,Math.min(28,size+n));document.getElementById('storyText').style.fontSize=size+'px'}
 function setFilter(f,b){current=f;document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterCards()}
-function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{let ok=(current==='Tümü'||c.dataset.theme===current)&&((c.dataset.title+c.dataset.desc).includes(q));c.style.display=ok?'flex':'none'})}
+function filterCards(){let q=document.getElementById('search').value.toLocaleLowerCase('tr').trim();document.querySelectorAll('.card').forEach(c=>{let ok=(current==='Tümü'||c.dataset.theme===current)&&((c.dataset.title+' '+c.dataset.desc).includes(q));c.style.display=ok?'flex':'none'})}
+
+// ===== FİNAL: METİN ANALİZİ =====
+// Google Colab'dan çıkan masal_analizi.json dosyasının içeriği
+const analiz=[
+  {
+    "masal": "Gökten Düşen Üç Elma",
+    "tema": "Fantastik",
+    "kelimeSayisi": 216,
+    "cesitlilik": 75.5,
+    "anahtarKelimeler": [
+      "elma",
+      "bahçe",
+      "padişah",
+      "ağaç",
+      "hanımı",
+      "kadın"
+    ],
+    "benzerMasal": "Limon Kız",
+    "bulut": "grafikler/bulut_1.png"
+  },
+  {
+    "masal": "Kıymetli Tuz",
+    "tema": "Zekâ",
+    "kelimeSayisi": 306,
+    "cesitlilik": 72.6,
+    "anahtarKelimeler": [
+      "cellat",
+      "kız",
+      "tuz",
+      "yemek",
+      "padişah",
+      "tıngır"
+    ],
+    "benzerMasal": "Hamamcı ile Keloğlan",
+    "bulut": "grafikler/bulut_2.png"
+  },
+  {
+    "masal": "Limon Kız",
+    "tema": "Fantastik",
+    "kelimeSayisi": 1425,
+    "cesitlilik": 72.0,
+    "anahtarKelimeler": [
+      "limon",
+      "şehzade",
+      "güvercin",
+      "at",
+      "ağaç",
+      "bahçe"
+    ],
+    "benzerMasal": "Keloğlan ve Padişah",
+    "bulut": "grafikler/bulut_3.png"
+  },
+  {
+    "masal": "Akıllı Çoban",
+    "tema": "Zekâ",
+    "kelimeSayisi": 502,
+    "cesitlilik": 75.6,
+    "anahtarKelimeler": [
+      "hükümdar",
+      "çoban",
+      "soru",
+      "halk",
+      "şehriyar",
+      "cevap"
+    ],
+    "benzerMasal": "Limon Kız",
+    "bulut": "grafikler/bulut_4.png"
+  },
+  {
+    "masal": "Keloğlan ile Ese ve Köse",
+    "tema": "Macera",
+    "kelimeSayisi": 657,
+    "cesitlilik": 70.9,
+    "anahtarKelimeler": [
+      "ese",
+      "köse",
+      "çuval",
+      "keloğlan",
+      "un",
+      "inek"
+    ],
+    "benzerMasal": "Hamamcı ile Keloğlan",
+    "bulut": "grafikler/bulut_5.png"
+  },
+  {
+    "masal": "Keloğlan ve Padişah",
+    "tema": "Zekâ",
+    "kelimeSayisi": 755,
+    "cesitlilik": 69.2,
+    "anahtarKelimeler": [
+      "mühür",
+      "kedi",
+      "yılan",
+      "köpek",
+      "keloğlan",
+      "satıcı"
+    ],
+    "benzerMasal": "Limon Kız",
+    "bulut": "grafikler/bulut_6.png"
+  },
+  {
+    "masal": "Hamamcı ile Keloğlan",
+    "tema": "Macera",
+    "kelimeSayisi": 1255,
+    "cesitlilik": 74.9,
+    "anahtarKelimeler": [
+      "hamamcı",
+      "tavuk",
+      "hamam",
+      "zindan",
+      "keloğlan",
+      "katran"
+    ],
+    "benzerMasal": "Kıymetli Tuz",
+    "bulut": "grafikler/bulut_7.png"
+  },
+  {
+    "masal": "Keloğlan ve Vefasız Arkadaşı",
+    "tema": "Dostluk",
+    "kelimeSayisi": 1744,
+    "cesitlilik": 78.7,
+    "anahtarKelimeler": [
+      "rustem",
+      "eşkıya",
+      "keloğlan",
+      "özürlü",
+      "arkadaş",
+      "gurbet"
+    ],
+    "benzerMasal": "Keloğlan ve Padişah",
+    "bulut": "grafikler/bulut_8.png"
+  }
+];
+
+// Açılan masalın altında kelime bulutunu, anahtar kelimeleri ve benzer masalı gösterir
+function izleriGoster(i){
+  const a=analiz[i];
+  // Dakikada yaklaşık 180 kelime okunduğunu varsayıyorum
+  document.getElementById('okumaSuresi').textContent=a.kelimeSayisi+' kelime, yaklaşık '+Math.max(1,Math.round(a.kelimeSayisi/180))+' dakika';
+  const bulut=document.getElementById('masalBulutu');
+  bulut.src=a.bulut;
+  bulut.alt=a.masal+' masalının kelime bulutu. Öne çıkanlar: '+a.anahtarKelimeler.join(', ');
+
+  const kutu=document.getElementById('anahtarKelimeler');
+  kutu.replaceChildren(...a.anahtarKelimeler.map(kelime=>{
+    const b=document.createElement('button');
+    b.textContent=kelime;
+    b.onclick=()=>kelimeyeKitap(kelime);
+    return b;
+  }));
+
+  const benzer=document.getElementById('benzerMasal');
+  benzer.textContent=a.benzerMasal;
+  benzer.onclick=()=>openStory(stories.findIndex(s=>s.title===a.benzerMasal));
+}
+
+// ===== FİNAL: OPEN LIBRARY API =====
+const API='https://openlibrary.org/search.json';
+const MASAL='(masal OR masalı OR masalları OR masallar)';
+const RAF_BOYU=8;
+const hafiza=new Map();   // aynı arama ikinci kez yapılmasın
+let sonIstek=0;           // geç gelen eski cevap yeni sonucu ezmesin
+let sonGonderim=0;        // Open Library saniyede en fazla 1 istek istiyor
+
+// Başlıkları karşılaştırmak için sadeleştirir: "Keloğlan" -> "keloglan"
+function sade(metin){
+  return metin.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+}
+
+// 1. adım: API'ye istek gönder, gelen JSON'dan kitap listesini al
+async function apidenCek(sorgu,istek){
+  if(hafiza.has(sorgu)) return hafiza.get(sorgu);
+  sonGonderim=Math.max(Date.now(),sonGonderim+1000);
+  await new Promise(devam=>setTimeout(devam,sonGonderim-Date.now()));
+  if(istek!==sonIstek) return [];   // beklerken başka kelime seçildi
+  const adres=API+'?'+new URLSearchParams({q:sorgu,fields:'key,title,author_name,cover_i,first_publish_year',limit:40});
+  const cevap=await fetch(adres,{signal:AbortSignal.timeout(20000)});
+  if(!cevap.ok) throw new Error('Open Library cevap kodu: '+cevap.status);
+  const veri=await cevap.json();
+  hafiza.set(sorgu,veri.docs);
+  return veri.docs;
+}
+
+// 2. adım: ilgisiz ve tekrar eden kitapları ele, kapağı olanları öne al
+function kitaplariSec(kitaplar,kelimeler){
+  const desen=new RegExp('\\b(masal|'+kelimeler.map(k=>k.length<4?sade(k)+'\\b':sade(k)).join('|')+')');
+  const gorulen=new Set();
+  return kitaplar.filter(k=>{
+    const baslik=sade(k.title), kimlik=baslik+'|'+sade((k.author_name||[''])[0]);
+    if(!desen.test(baslik)||gorulen.has(kimlik)) return false;
+    gorulen.add(kimlik);
+    return true;
+  }).sort((a,b)=>Boolean(b.cover_i)-Boolean(a.cover_i)).slice(0,RAF_BOYU);
+}
+
+// 3. adım: kitabı sayfada göster (textContent: gelen veri kod olarak çalışamaz)
+function kitapKarti(k){
+  const kart=document.createElement('a');
+  kart.className='kitap'; kart.href='https://openlibrary.org'+k.key; kart.target='_blank'; kart.rel='noopener';
+  const kapak=document.createElement('div'); kapak.className='kapak';
+  const kapaksiz=()=>{const d=document.createElement('div');d.className='kapaksiz';d.textContent=k.title;d.setAttribute('aria-hidden','true');kapak.replaceChildren(d)};
+  if(k.cover_i){
+    const img=document.createElement('img');
+    img.src='https://covers.openlibrary.org/b/id/'+k.cover_i+'-M.jpg'; img.alt=''; img.loading='lazy'; img.onerror=kapaksiz;
+    kapak.append(img);
+  }else kapaksiz();
+  const ad=document.createElement('span'); ad.className='kitap-ad'; ad.textContent=k.title;
+  const yazar=document.createElement('span'); yazar.className='kitap-yazar';
+  yazar.textContent=[(k.author_name||[]).slice(0,2).join(', '),k.first_publish_year].filter(Boolean).join(', ');
+  kart.append(kapak,ad,yazar);
+  return kart;
+}
+
+// Üç adımı birleştirir. Kelimeyle az kitap çıkarsa rafı Türk masallarıyla tamamlar.
+async function rafiDoldur(baslik,kelimeler){
+  const istek=++sonIstek;
+  const durum=document.getElementById('kitapDurum'), raf=document.getElementById('kitaplar');
+  document.getElementById('kitapBaslik').textContent=baslik;
+  durum.textContent='Kitaplar aranıyor...';
+  raf.replaceChildren();
+  try{
+    let bulunan=[];
+    if(kelimeler.length) bulunan=kitaplariSec(await apidenCek('title:('+kelimeler.join(' OR ')+') AND '+MASAL,istek),kelimeler);
+    let liste=bulunan;
+    if(istek!==sonIstek) return;
+    if(bulunan.length<4){
+      const ek=kitaplariSec(await apidenCek('title:"türk masalları"',istek),['masal']);
+      liste=[...bulunan,...ek.filter(e=>!bulunan.some(b=>b.key===e.key))].slice(0,RAF_BOYU);
+    }
+    if(istek!==sonIstek) return;
+    raf.replaceChildren(...liste.map(kitapKarti));
+    durum.textContent=!liste.length?'Kitap bulunamadı. Başka bir kelime dene.'
+      :!kelimeler.length?'Bir masal aç ya da kelime seç, raf ona göre değişsin.'
+      :!bulunan.length?'Bu kelimeyle masal kitabı bulunamadı. Bunun yerine Türk masalları:'
+      :bulunan.length<4?bulunan.length+' kitap bulundu. Raf Türk masallarıyla tamamlandı.'
+      :bulunan.length+' kitap gösteriliyor.';
+  }catch(hata){
+    if(istek!==sonIstek) return;
+    console.error(hata);
+    durum.textContent='Kitaplar yüklenemedi. İnternet bağlantını kontrol edip tekrar dene. Masalları okumaya devam edebilirsin.';
+  }
+}
+function kelimeyeKitap(kelime){
+  document.getElementById('kitaplik').scrollIntoView();
+  return rafiDoldur('“'+kelime+'” için masal kitapları',[kelime]);
+}
+function kendiKelimemiAra(olay){
+  olay.preventDefault();
+  // Yalnızca harfleri al: özel işaretler aramayı bozmasın
+  const kelimeler=document.getElementById('kitapKelime').value.toLocaleLowerCase('tr').match(/\p{L}+/gu);
+  if(kelimeler) rafiDoldur('“'+kelimeler.join(' ')+'” için masal kitapları',kelimeler);
+}
+rafiDoldur('Türk masallarından bir raf',[]);
 </script>
 </body></html>
